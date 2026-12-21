@@ -18,3 +18,38 @@ For instance, with Maven, add the following dependency to your POM file:
     <version>{project-version}</version>
 </dependency>
 ----
+
+=== Using the BOM
+
+Alternatively, import the `quarkus-angus-mail-bom` in your project's `<dependencyManagement>` section.
+It aligns the versions of the extension and of the Jakarta Mail API and Angus Mail dependencies, so you
+only declare the version once:
+
+[source,xml,subs=attributes+]
+----
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>io.quarkiverse.angusmail</groupId>
+            <artifactId>quarkus-angus-mail-bom</artifactId>
+            <version>{project-version}</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+----
+
+The extension can then be declared without a version:
+
+[source,xml]
+----
+<dependency>
+    <groupId>io.quarkiverse.angusmail</groupId>
+    <artifactId>quarkus-angus-mail</artifactId>
+</dependency>
+----
+
+This is also useful when you need to depend on `jakarta.mail:jakarta.mail-api` or
+`org.eclipse.angus:angus-mail` directly, as the BOM keeps those versions consistent with the ones the
+extension was built and tested against.

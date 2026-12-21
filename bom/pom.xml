@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.quarkiverse.angusmail</groupId>
+        <artifactId>quarkus-angus-mail-parent</artifactId>
+        <version>999-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>quarkus-angus-mail-bom</artifactId>
+    <packaging>pom</packaging>
+    <name>Quarkus Angus Mail - BOM</name>
+    <description>Centralized dependencyManagement for the Quarkus Angus Mail Project</description>
+
+    <!--
+        The third-party mail dependencies are declared here (versions inherited from the parent's
+        dependencyManagement) so the bom-builder3 plugin can collect them into the generated BOM via
+        directDependencies=CURRENT_PROJECT. The reactor extension modules (quarkus-angus-mail and
+        quarkus-angus-mail-deployment) are collected via reactorDependencies=REACTOR.
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.mail</groupId>
+            <artifactId>jakarta.mail-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-mail</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>eu.maveniverse.maven.plugins</groupId>
+                <artifactId>bom-builder3</artifactId>
+                <executions>
+                    <execution>
+                        <id>build-bom</id>
+                        <goals>
+                            <goal>build-bom</goal>
+                        </goals>
+                        <configuration>
+                            <attach>true</attach>
+                            <bomName>${project.name}</bomName>
+                            <bomDescription>${project.description}</bomDescription>
+                            <reactorDependencies>REACTOR</reactorDependencies>
+                            <directDependencies>CURRENT_PROJECT</directDependencies>
+                            <dependencyInclusions>
+                                <dependencyInclusion>
+                                    <groupId>io.quarkiverse.angusmail</groupId>
+                                    <artifactId>*</artifactId>
+                                </dependencyInclusion>
+                                <dependencyInclusion>
+                                    <groupId>jakarta.mail</groupId>
+                                    <artifactId>*</artifactId>
+                                </dependencyInclusion>
+                                <dependencyInclusion>
+                                    <groupId>org.eclipse.angus</groupId>
+                                    <artifactId>*</artifactId>
+                                </dependencyInclusion>
+                            </dependencyInclusions>
+                            <dependencyExclusions>
+                                <dependencyExclusion>
+                                    <groupId>io.quarkiverse.angusmail</groupId>
+                                    <artifactId>quarkus-angus-mail-docs</artifactId>
+                                </dependencyExclusion>
+                                <dependencyExclusion>
+                                    <groupId>io.quarkiverse.angusmail</groupId>
+                                    <artifactId>quarkus-angus-mail-integration-tests</artifactId>
+                                </dependencyExclusion>
+                            </dependencyExclusions>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
